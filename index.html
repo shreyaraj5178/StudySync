@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudySync | Your Study Space</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>StudySync</h1>
+        <p>Your little space to plan, focus & grow.</p>
+    </header>
+
+
+    <main>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+
+            <div>
+                <p class="date">YOUR STUDY SPACE</p>
+                <h2>Welcome Back!</h2>
+                <p>Let's make today productive.</p>
+            </div>
+
+            <div class="welcome-icon">✿</div>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+
+            <div class="card"
+                onclick="document.getElementById('assignments').scrollIntoView({behavior:'smooth'})">
+
+                <span>📚</span>
+                <h3>My Assignments</h3>
+                <p>Keep track of your tasks.</p>
+
+            </div>
+
+
+            <div class="card"
+                onclick="document.getElementById('planner').scrollIntoView({behavior:'smooth'})">
+
+                <span>🗓️</span>
+                <h3>Study Planner</h3>
+                <p>Plan your study sessions.</p>
+
+            </div>
+
+
+            <div class="card"
+                onclick="document.getElementById('exams').scrollIntoView({behavior:'smooth'})">
+
+                <span>⏳</span>
+                <h3>Exam Countdown</h3>
+                <p>Stay ready for exam day.</p>
+
+            </div>
+
+
+            <div class="card"
+                onclick="document.getElementById('progress').scrollIntoView({behavior:'smooth'})">
+
+                <span>🌷</span>
+                <h3>My Progress</h3>
+                <p>See how far you've come.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ASSIGNMENTS -->
+        <section class="assignment-section" id="assignments">
+
+            <h2>My Assignments</h2>
+            <p class="section-subtitle">
+                Keep your academic tasks organised.
+            </p>
+
+            <div class="assignment-form">
+
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="Subject name"
+                >
+
+                <input
+                    type="text"
+                    id="assignmentName"
+                    placeholder="Assignment name"
+                >
+
+                <input
+                    type="date"
+                    id="deadline"
+                >
+
+                <button onclick="addAssignment()">
+                    + Add Assignment
+                </button>
+
+            </div>
+
+            <div id="assignmentList"></div>
+
+        </section>
+
+
+        <!-- STUDY PLANNER -->
+        <section class="planner-section" id="planner">
+
+            <h2>My Study Planner</h2>
+            <p class="section-subtitle">
+                Plan your day, one subject at a time.
+            </p>
+
+            <div class="planner-form">
+
+                <input
+                    type="text"
+                    id="studySubject"
+                    placeholder="Enter subject"
+                >
+
+                <input
+                    type="time"
+                    id="studyTime"
+                >
+
+                <select id="studyDay">
+
+                    <option value="">Select day</option>
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                    <option>Friday</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+
+                </select>
+
+                <button onclick="addStudyPlan()">
+                    + Add Study Plan
+                </button>
+
+            </div>
+
+            <div id="studyPlanList"></div>
+
+        </section>
+
+
+        <!-- EXAM COUNTDOWN -->
+        <section class="exam-section" id="exams">
+
+            <h2>Exam Countdown</h2>
+            <p class="section-subtitle">
+                A little reminder of what's coming next!
+            </p>
+
+            <div class="exam-form">
+
+                <input
+                    type="text"
+                    id="examName"
+                    placeholder="Enter exam name (e.g. CDE Midsem)"
+                >
+
+                <input
+                    type="date"
+                    id="examDate"
+                >
+
+                <button onclick="addExam()">
+                    + Add Exam
+                </button>
+
+            </div>
+
+            <div id="examList"></div>
+
+        </section>
+
+
+        <!-- MY PROGRESS -->
+        <section class="progress-section" id="progress">
+
+            <h2>My Progress</h2>
+            <p class="section-subtitle">
+                Every small step counts!
+            </p>
+
+            <div class="progress-card">
+
+                <div class="progress-info">
+
+                    <h3>Study Goals Completed</h3>
+
+                    <span id="progressPercent">0%</span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div id="progressFill"></div>
+
+                </div>
+
+                <p id="progressText">
+                    0 out of 0 tasks completed
+                </p>
+
+            </div>
+
+
+            <div class="progress-form">
+
+                <input
+                    type="text"
+                    id="taskName"
+                    placeholder="Enter a study task"
+                >
+
+                <button onclick="addProgressTask()">
+                    + Add Task
+                </button>
+
+            </div>
+
+            <div id="progressTaskList"></div>
+
+        </section>
+
+
+        <!-- FOCUS TIMER -->
+        <section class="timer-section">
+
+            <h2>Focus Zone</h2>
+
+            <p class="section-subtitle">
+                Small focus sessions, big achievements.
+            </p>
+
+            <div class="timer-card">
+
+                <div class="timer-mode">
+
+                    <button
+                        id="focusMode"
+                        onclick="setTimerMode('focus')"
+                    >
+                        Focus
+                    </button>
+
+                    <button
+                        id="breakMode"
+                        onclick="setTimerMode('break')"
+                    >
+                        Short Break
+                    </button>
+
+                </div>
+
+                <div id="timerDisplay">25:00</div>
+
+                <p id="timerMessage">
+                    Ready to focus?
+                </p>
+
+                <div class="timer-controls">
+
+                    <button onclick="startTimer()">Start</button>
+
+                    <button onclick="pauseTimer()">Pause</button>
+
+                    <button onclick="resetTimer()">Reset</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>StudySync ✿</h3>
+
+        <p>
+            Made with love, dedication & a little bit of coffee.
+        </p>
+
+        <small>
+            © 2026 StudySync | Your Study Space
+        </small>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
+
+</body>
+</html>
