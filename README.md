@@ -38,4 +38,4 @@ The goal of StudySync is to make student life more organized, productive, and st
 
 Visit StudySync here:
 
-[Click here to open StudySync](https://shreyaraj5178.github.io/StudySync/)
+https://shreyaraj5178.github.io/StudySync/
